@@ -1,4 +1,4 @@
 Welcome to the Note wiki!
 
 =Angular=
-test
+Promises-http://www.dwmkerr.com/promises-in-angularjs-the-definitive-guide/
