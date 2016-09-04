@@ -1,4 +1,4 @@
 Welcome to the Note wiki!
 
-==Angular==
+=Angular=
 test
