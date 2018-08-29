@@ -1,4 +1,5 @@
 Welcome to the Note wiki!
+Algebra-1 book: D:\R90-BackUp\_Sree\Kids
 =Angular=
 Promises-http://www.dwmkerr.com/promises-in-angularjs-the-definitive-guide/
 =Penske=
