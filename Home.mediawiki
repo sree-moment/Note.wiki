@@ -1,6 +1,4 @@
 Welcome to the Note wiki!
 Algebra-1 book: D:\R90-BackUp\_Sree\Kids
-=Angular=
-Promises-http://www.dwmkerr.com/promises-in-angularjs-the-definitive-guide/
-=Penske=
-Penske Outlook Web Email: https://webmail.penske.com/, uid:PTL\600000000, password (windows pwd)
+=Todo=
+Novel..the lightness..Buddhist monastery
