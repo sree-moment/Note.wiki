@@ -1,2 +1,2 @@
 
-NVM..got the response from Boaz.
+There is an ETL job that brings data from IBMi to Oracle. The core function of this ETL Job is to ensure the active inventory for sale is in sync between the  source (IBMi PTL* files) and the destination (Oracle History tables). As an owner of UT Oracle tables, what steps I can do to signoff the ETL job?
