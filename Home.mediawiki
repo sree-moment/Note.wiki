@@ -1,2 +1,47 @@
 
-There is an ETL job that brings data from IBMi to Oracle. The core function of this ETL Job is to ensure the active inventory for sale is in sync between the  source (IBMi PTL* files) and the destination (Oracle History tables). As an owner of UT Oracle tables, what steps I can do to signoff the ETL job?
+There is an ETL job that brings data from IBMi to Oracle. The core function of this ETL Job is to ensure the active inventory for sale is in sync between the source (IBMi PTL* files) and the destination (Oracle History tables). As an owner of UT Oracle tables, what steps I can do to signoff the ETL job?
+
+To sign off an ETL that syncs active inventory from IBMi PTL files into Oracle history tables, the right approach is to validate **data correctness, completeness, timeliness, and operational controls** before you approve it. Based on the Price Vantage materials, the business is highly sensitive to accurate nightly data because downstream pricing, auction recommendations, and optimization all depend on trusted refreshes and stable rule-based logic. [1]
+
+## Signoff checklist
+
+Use this as the owner of the Oracle tables:
+
+- **Source-to-target reconciliation.** Confirm that the expected PTL source records land in Oracle with no unexplained gaps, duplicates, or orphaned rows. [1]
+- **Record counts by business slice.** Reconcile counts by key dimensions such as vehicle type, district, region, company, and active-sale status, not just total row count. The materials show the business relies on those slices for decisioning, so a top-line count alone is not enough. [1]
+- **Key field validation.** Verify the critical fields that drive pricing and inventory visibility, such as vehicle identifiers, status, location, mileage, model, age, and price-related attributes. [1]
+- **Freshness and cutoff timing.** Prove the ETL completes within the required nightly window and that the Oracle tables reflect the correct business date/snapshot. The discussion confirms the pricing stack runs overnight and feeds morning decisions. [1]
+- **Delta logic validation.** Test inserts, updates, and deletes/retirements so that inventory changes are mirrored correctly, especially when a vehicle moves from active sale to inactive or sold. [1]
+- **Exception handling.** Confirm rejected records are logged, retriable failures are visible, and there is a clear alerting path for missing or malformed source data. [1]
+- **Business rule consistency.** Validate that any transformed fields or derivations match the agreed definitions used by Price Vantage, auction recommendation logic, and reporting. [1]
+- **Audit trail.** Ensure the Oracle history tables can support traceability back to source file/run date/load timestamp so you can explain any discrepancy later. [1]
+- **Performance and stability.** Check that the job completes reliably over several runs, including peak-volume days, without manual intervention. [1]
+
+## Practical test plan
+
+A strong signoff usually has three layers:
+
+1. **Static reconciliation test.** Take one or more known source files and prove every eligible PTL record appears in Oracle exactly once, with matched key fields. [1]
+2. **Edge-case test.** Include records with updates, cancellations, late-arriving changes, and records that should be excluded. The goal is to ensure the ETL behaves correctly when inventory status changes during the day or overnight. [1]
+3. **Parallel-run test.** Run the ETL in parallel with production for several cycles and compare Oracle results against source extracts and prior-day baselines before granting final approval. [1]
+
+## Signoff criteria
+
+You can safely sign off when all of the following are true:
+
+- Reconciliation is within tolerance, ideally zero unexplained variances. [1]
+- Critical inventory rows match between source and Oracle. [1]
+- Latency is acceptable for the morning business process. [1]
+- Error logs are clean or have documented, accepted exceptions. [1]
+- Downstream users confirm the Oracle data supports their operational view of active inventory. [1]
+
+## Executive stance
+
+If this were an executive approval, the message would be: **do not sign off only because the job ran; sign off because the business can trust the inventory picture in Oracle every morning.** The materials make clear that pricing, optimization, and auction decisions are built on this data foundation, so the ETL is effectively a business control, not just a technical batch job. [1]
+
+A simple signoff statement could be:
+
+> “I approve this ETL for production use once source-to-target reconciliation, key field validation, cutoff timing, exception handling, and downstream business validation are all completed and documented.”
+
+If useful, the next step can be a **formal signoff template** with sections for test cases, expected results, actual results, and approval signatures.
+
